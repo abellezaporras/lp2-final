@@ -1,6 +1,7 @@
 package com.project.clinica.controller;
 
 import java.io.File;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.List;
 
@@ -49,8 +50,7 @@ public class ReporteController {
 			//invocar al método listarTodos
 			List<Medicamento> lista=medicamentoService.listar();
 			//acceder al reporte "reporteMedicamento.jrxml"
-			File file=ResourceUtils.getFile("classpath:reporteMedicamento.jrxml");
-			
+			/*File file=ResourceUtils.getFile("classpath:reporteMedicamento.jrxml");
 			//crear objeto de la clase JasperReport para compilar el reporte
 			JasperReport jasper=JasperCompileManager.compileReport(file.getAbsolutePath());
 			
@@ -58,7 +58,21 @@ public class ReporteController {
 			JRBeanCollectionDataSource origen=new JRBeanCollectionDataSource(lista);
 			
 			//Llenar el reporte con los datos
-			JasperPrint jasperPrint=JasperFillManager.fillReport(jasper,null,origen);
+			JasperPrint jasperPrint=JasperFillManager.fillReport(jasper,null,origen);*/
+
+			
+			
+			InputStream jasperStream = getClass().getResourceAsStream("/reporteMedicamento.jrxml");
+	        JasperReport jasperReport = JasperCompileManager.compileReport(jasperStream);
+	     // Crear fuente de datos
+	        JRBeanCollectionDataSource dataSource = new JRBeanCollectionDataSource(lista);
+
+	        // Llenar reporte
+	        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, null, dataSource);
+			
+			
+			
+			
 			
 			//salida del reporte en formato PDF
 			//Configurar respuesta HTTP
