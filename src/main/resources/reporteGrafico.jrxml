@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.3.final using JasperReports Library version 6.21.3-4a3078d20785ebe464f18037d738d12fc98c13cf  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="A" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="403309c4-4bd3-459e-9432-11509e82ccc5">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="BBB"/>
+	<queryString language="SQL">
+		<![CDATA[select tb.cod_tipo_bien,tb.des_tipo_bien,count(b.cod_bien) from tb_tipo_bien tb 
+left join tb_bien b on b.cod_tipo_bien=tb.cod_tipo_bien group by tb.cod_tipo_bien,tb.des_tipo_bien]]>
+	</queryString>
+	<field name="cod_tipo_bien" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="cod_tipo_bien"/>
+		<property name="com.jaspersoft.studio.field.label" value="cod_tipo_bien"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="tb_tipo_bien"/>
+	</field>
+	<field name="des_tipo_bien" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="des_tipo_bien"/>
+		<property name="com.jaspersoft.studio.field.label" value="des_tipo_bien"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="tb_tipo_bien"/>
+	</field>
+	<field name="count(b.cod_bien)" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="count(b.cod_bien)"/>
+		<property name="com.jaspersoft.studio.field.label" value="count(b.cod_bien)"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="55" splitType="Stretch">
+			<staticText>
+				<reportElement x="10" y="10" width="540" height="35" uuid="5e2697dc-cbff-47c2-9d5a-989021ff776c"/>
+				<textElement textAlignment="Center">
+					<font size="25" isBold="true"/>
+				</textElement>
+				<text><![CDATA[REPORTE]]></text>
+			</staticText>
+		</band>
+	</title>
+	<summary>
+		<band height="561" splitType="Stretch">
+			<barChart>
+				<chart isShowLegend="false" evaluationTime="Report">
+					<reportElement isPrintRepeatedValues="false" x="20" y="30" width="524" height="230" uuid="a4549e4d-10e6-4f82-813e-e6904ef69033"/>
+					<chartTitle/>
+					<chartSubtitle/>
+					<chartLegend textColor="#2E2222" position="Top"/>
+				</chart>
+				<categoryDataset>
+					<categorySeries>
+						<seriesExpression><![CDATA["CANTIDAD"]]></seriesExpression>
+						<categoryExpression><![CDATA[$F{des_tipo_bien}]]></categoryExpression>
+						<valueExpression><![CDATA[$F{count(b.cod_bien)}]]></valueExpression>
+					</categorySeries>
+				</categoryDataset>
+				<barPlot isShowLabels="true" isShowTickMarks="true">
+					<plot>
+						<seriesColor seriesOrder="0" color="#37656D"/>
+						<seriesColor seriesOrder="1" color="#9994D5"/>
+					</plot>
+					<itemLabel color="#0F0E0E"/>
+					<categoryAxisFormat>
+						<axisFormat labelColor="#000000" tickLabelColor="#000000" axisLineColor="#000000"/>
+					</categoryAxisFormat>
+					<valueAxisFormat>
+						<axisFormat labelColor="#030303" tickLabelColor="#000000" axisLineColor="#000000"/>
+					</valueAxisFormat>
+				</barPlot>
+			</barChart>
+		</band>
+	</summary>
+</jasperReport>
